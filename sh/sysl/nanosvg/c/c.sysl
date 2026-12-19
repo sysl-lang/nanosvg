@@ -74,43 +74,43 @@ extern "nsvgDelete" delete(image: *Image) -> unit
 // How many blocks nanosvg holds right now, across every image: zero when nothing is parsed.
 extern "sysl_nsvg_live_blocks" live_blocks() -> i64
 
-extern "sysl_nsvg_image_width" image_width(image: *Image) -> f32
-extern "sysl_nsvg_image_height" image_height(image: *Image) -> f32
-extern "sysl_nsvg_image_shapes" image_shapes(image: *Image) -> *Shape
+extern "sysl_nsvg_image_width" image_width(image: *const Image) -> f32
+extern "sysl_nsvg_image_height" image_height(image: *const Image) -> f32
+extern "sysl_nsvg_image_shapes" image_shapes(image: *const Image) -> *Shape
 
 // ## A shape
 
-extern "sysl_nsvg_shape_next" shape_next(shape: *Shape) -> *Shape
-extern "sysl_nsvg_shape_paths" shape_paths(shape: *Shape) -> *Path
+extern "sysl_nsvg_shape_next" shape_next(shape: *const Shape) -> *Shape
+extern "sysl_nsvg_shape_paths" shape_paths(shape: *const Shape) -> *Path
 
 // A NUL-terminated string inside the shape, at most 63 bytes.
-extern "sysl_nsvg_shape_id" shape_id(shape: *Shape) -> *u8
+extern "sysl_nsvg_shape_id" shape_id(shape: *const Shape) -> *const u8
 
-extern "sysl_nsvg_shape_fill_type" shape_fill_type(shape: *Shape) -> int
-extern "sysl_nsvg_shape_fill_color" shape_fill_color(shape: *Shape) -> u32
-extern "sysl_nsvg_shape_stroke_type" shape_stroke_type(shape: *Shape) -> int
-extern "sysl_nsvg_shape_stroke_color" shape_stroke_color(shape: *Shape) -> u32
+extern "sysl_nsvg_shape_fill_type" shape_fill_type(shape: *const Shape) -> int
+extern "sysl_nsvg_shape_fill_color" shape_fill_color(shape: *const Shape) -> u32
+extern "sysl_nsvg_shape_stroke_type" shape_stroke_type(shape: *const Shape) -> int
+extern "sysl_nsvg_shape_stroke_color" shape_stroke_color(shape: *const Shape) -> u32
 
-extern "sysl_nsvg_shape_opacity" shape_opacity(shape: *Shape) -> f32
-extern "sysl_nsvg_shape_stroke_width" shape_stroke_width(shape: *Shape) -> f32
-extern "sysl_nsvg_shape_line_join" shape_line_join(shape: *Shape) -> int
-extern "sysl_nsvg_shape_line_cap" shape_line_cap(shape: *Shape) -> int
-extern "sysl_nsvg_shape_miter_limit" shape_miter_limit(shape: *Shape) -> f32
-extern "sysl_nsvg_shape_fill_rule" shape_fill_rule(shape: *Shape) -> int
-extern "sysl_nsvg_shape_visible" shape_visible(shape: *Shape) -> int
-extern "sysl_nsvg_shape_dash_count" shape_dash_count(shape: *Shape) -> int
-extern "sysl_nsvg_shape_dash_offset" shape_dash_offset(shape: *Shape) -> f32
-extern "sysl_nsvg_shape_dash" shape_dash(shape: *Shape, i: int) -> f32
+extern "sysl_nsvg_shape_opacity" shape_opacity(shape: *const Shape) -> f32
+extern "sysl_nsvg_shape_stroke_width" shape_stroke_width(shape: *const Shape) -> f32
+extern "sysl_nsvg_shape_line_join" shape_line_join(shape: *const Shape) -> int
+extern "sysl_nsvg_shape_line_cap" shape_line_cap(shape: *const Shape) -> int
+extern "sysl_nsvg_shape_miter_limit" shape_miter_limit(shape: *const Shape) -> f32
+extern "sysl_nsvg_shape_fill_rule" shape_fill_rule(shape: *const Shape) -> int
+extern "sysl_nsvg_shape_visible" shape_visible(shape: *const Shape) -> int
+extern "sysl_nsvg_shape_dash_count" shape_dash_count(shape: *const Shape) -> int
+extern "sysl_nsvg_shape_dash_offset" shape_dash_offset(shape: *const Shape) -> f32
+extern "sysl_nsvg_shape_dash" shape_dash(shape: *const Shape, i: int) -> f32
 
 // Writes four floats: minx, miny, maxx, maxy.
-extern "sysl_nsvg_shape_bounds" shape_bounds(shape: *Shape, out: *f32) -> unit
+extern "sysl_nsvg_shape_bounds" shape_bounds(shape: *const Shape, out: *f32) -> unit
 
 // ## A path
 
-extern "sysl_nsvg_path_next" path_next(path: *Path) -> *Path
+extern "sysl_nsvg_path_next" path_next(path: *const Path) -> *Path
 
 // `2 * npts` floats: x0,y0, then for each segment cx1,cy1, cx2,cy2, x1,y1.
-extern "sysl_nsvg_path_pts" path_pts(path: *Path) -> *f32
-extern "sysl_nsvg_path_npts" path_npts(path: *Path) -> int
-extern "sysl_nsvg_path_closed" path_closed(path: *Path) -> int
-extern "sysl_nsvg_path_bounds" path_bounds(path: *Path, out: *f32) -> unit
+extern "sysl_nsvg_path_pts" path_pts(path: *const Path) -> *const f32
+extern "sysl_nsvg_path_npts" path_npts(path: *const Path) -> int
+extern "sysl_nsvg_path_closed" path_closed(path: *const Path) -> int
+extern "sysl_nsvg_path_bounds" path_bounds(path: *const Path, out: *f32) -> unit
